@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الأبجد — فَلَك وحَنين</title>
+<meta name="description" content="احسب برجك من اسمك واسم والدتك بحساب الجُمَّل — بخصوصية تامة، الحساب يتم على جهازك.">
+<meta property="og:title" content="حاسبة الأبجد — فَلَك وحَنين">
+<meta property="og:description" content="برجك من اسمك واسم والدتك. الحساب يتم على جهازك ولا يصلنا أي اسم.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1020'/%3E%3Ctext y='72' x='50' font-size='62' text-anchor='middle' fill='%23d4af37'%3E%E2%98%BD%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+--night:#0b1020;--card:#161f3d;--card-2:#0f1730;
+--gold:#d4af37;--gold-soft:#e8c96a;--ink:#eef1f8;
+--muted:#9aa5c4;--line:#25315a;--good:#4ec98a;--bad:#e2727c;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;
+background:radial-gradient(1100px 600px at 50% -10%,#1b2547 0%,transparent 60%),var(--night);
+color:var(--ink);font-family:"Segoe UI","Tahoma",system-ui,sans-serif;
+display:flex;flex-direction:column;align-items:center;padding:24px 13px 50px}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.5}
+.stars i{position:absolute;background:#fff;border-radius:50%;animation:tw 4s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+header{text-align:center;margin-bottom:16px;position:relative;z-index:1}
+h1{margin:0;font-size:clamp(22px,5.5vw,32px)}
+h1 span{color:var(--gold)}
+.privacy{display:inline-flex;gap:7px;margin-top:10px;border:1px solid var(--line);
+background:#10182f;color:var(--gold-soft);padding:7px 13px;border-radius:99px;font-size:12.5px}
+.tabs{display:flex;gap:6px;width:100%;max-width:680px;margin-bottom:11px;
+position:relative;z-index:1;flex-wrap:wrap}
+.tab{flex:1 1 120px;padding:10px 6px;text-align:center;border-radius:11px;cursor:pointer;
+background:var(--card-2);border:1px solid var(--line);color:var(--muted);
+font-size:14px;font-family:inherit;transition:.15s}
+.tab.on{background:var(--card);color:var(--gold);border-color:var(--gold)}
+.card{width:100%;max-width:680px;background:var(--card);border:1px solid var(--line);
+border-radius:18px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+position:relative;z-index:1}
+.pane{display:none}.pane.on{display:block}
+.tip{background:#131c38;border:1px solid var(--line);border-right:3px solid var(--gold);
+border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.85;
+color:#c8d0e8;margin-bottom:17px}
+.tip b{color:var(--gold-soft)}
+.tip .ex{display:inline-block;background:#0d1427;border:1px solid var(--line);
+border-radius:6px;padding:2px 8px;margin:2px 3px;font-size:13px}
+label{display:block;font-size:13.5px;color:var(--muted);margin:0 0 7px}
+input[type=text],select{width:100%;padding:13px 14px;border-radius:11px;
+border:1px solid var(--line);background:#0d1427;color:var(--ink);
+font-size:16px;font-family:inherit;outline:none;transition:border-color .15s}
+input[type=text]:focus,select:focus{border-color:var(--gold)}
+.field+.field{margin-top:13px}
+.two{display:flex;gap:11px;flex-wrap:wrap}.two>*{flex:1 1 190px}
+.person{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card-2)}
+.person+.person{margin-top:11px}
+.person h3{margin:0 0 11px;font-size:14.5px;color:var(--gold-soft);font-weight:600}
+button.go{width:100%;margin-top:17px;padding:14px;border:0;border-radius:11px;
+background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+color:#1a1405;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+button.go:active{transform:translateY(1px)}
+.result{margin-top:19px;display:none}
+.result.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sign{text-align:center;padding:19px;border-radius:14px;
+background:linear-gradient(180deg,#1c2748,#151d38);border:1px solid var(--gold)}
+.sign .glyph{font-size:40px;color:var(--gold);line-height:1;
+font-family:"Segoe UI Symbol","Segoe UI",sans-serif}
+.sign .name{font-size:25px;margin-top:8px;font-weight:700}
+.meta{display:flex;gap:9px;justify-content:center;margin-top:13px;flex-wrap:wrap}
+.badge{background:#0d1427;border:1px solid var(--line);border-radius:99px;
+padding:6px 12px;font-size:13px;color:var(--muted)}
+.badge b{color:var(--gold-soft);margin-inline-start:5px}
+.total{color:var(--muted);margin-top:11px;font-size:13px}
+.pair{display:flex;gap:9px;flex-wrap:wrap}
+.half{flex:1 1 135px;text-align:center;padding:13px;border-radius:12px;
+background:var(--card-2);border:1px solid var(--line)}
+.half .who{color:var(--muted);font-size:12px;word-break:break-word}
+.half .num{font-size:27px;color:var(--gold);font-weight:700;margin-top:5px}
+.half .raw{color:#6f7a9e;font-size:11px;margin-top:3px}
+.verdict{margin-top:12px;padding:16px;border-radius:12px;text-align:center;
+background:linear-gradient(180deg,#1c2748,#151d38);border:1px solid var(--gold);
+font-size:16.5px;line-height:1.85}
+.verdict .lbl{font-size:12px;color:var(--muted);margin-bottom:6px}
+.verdict.warn{background:#2a1f10;border-style:dashed;color:var(--gold-soft);font-size:14px}
+.verdict.good{border-color:var(--good)}
+.verdict.bad{border-color:var(--bad)}
+.share{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.share button{flex:1 1 140px;padding:11px;border-radius:10px;cursor:pointer;
+background:var(--card-2);border:1px solid var(--line);color:var(--gold-soft);
+font-size:13.5px;font-family:inherit}
+.share button:active{transform:translateY(1px)}
+details{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card-2)}
+summary{cursor:pointer;padding:12px 14px;font-size:13.5px;color:var(--gold-soft);list-style:none}
+summary::-webkit-details-marker{display:none}
+.breakdown{padding:0 14px 14px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#182142;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px}
+.chip b{color:var(--gold);margin-inline-start:5px}
+.rowlabel{width:100%;color:var(--muted);font-size:12px;margin-top:8px}
+.err{color:#ff9b9b;font-size:13.5px;margin-top:10px;display:none}
+.err.on{display:block}
+.cta{width:100%;max-width:680px;margin-top:18px;padding:16px;border-radius:14px;
+background:linear-gradient(180deg,#1c2748,#151d38);border:1px solid var(--line);
+text-align:center;position:relative;z-index:1}
+.cta a{display:inline-block;margin-top:10px;padding:11px 22px;border-radius:10px;
+background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:#1a1405;
+font-weight:700;text-decoration:none;font-size:15px}
+.cta p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+footer{margin-top:20px;color:var(--muted);font-size:12.5px;text-align:center;
+max-width:680px;line-height:1.85;position:relative;z-index:1}
+.note{margin-top:12px;font-size:11.5px;color:#7f8ab0;text-align:center;
+max-width:680px;line-height:1.85}
+@media(max-width:400px){.tab{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<header>
+<h1>حاسبة <span>الأبجد</span></h1>
+<div class="privacy">الحساب يتم على جهازك — ولا اسم يصلنا</div>
+</header>
+<div class="tabs">
+<button class="tab on" data-pane="p1">البرج</button>
+<button class="tab" data-pane="p2">التوافق</button>
+<button class="tab" data-pane="p3">الغالب والمغلوب</button>
+<button class="tab" data-pane="p4">المريض والغائب</button>
+<button class="tab" data-pane="p5">المولود</button>
+</div>
+<div class="card">
+<div class="tip">
+<b>اكتب الاسم كما يُلفَظ لا كما يُكتَب.</b>
+الحساب يقوم على النطق:
+<span class="ex">ماسة ← ماسه</span>
+<span class="ex">رحمن ← رحمان</span>
+<span class="ex">داوود ← داود</span><br>
+الاسم الأول فقط، بلا لقب ولا كنية.
+</div>
+<div class="pane on" id="p1">
+<div class="two">
+<div class="field"><label for="n1">اسمك</label><input type="text" id="n1" placeholder="أحمد" autocomplete="off"></div>
+<div class="field"><label for="m1">اسم والدتك</label><input type="text" id="m1" placeholder="فاطمه" autocomplete="off"></div>
+</div>
+<button class="go" id="g1">احسب البرج</button>
+<div class="err" id="e1"></div>
+<div class="result" id="r1">
+<div class="sign">
+<div class="glyph" id="s1g"></div>
+<div class="name" id="s1n"></div>
+<div class="meta">
+<span class="badge">الطالع<b id="s1p"></b></span>
+<span class="badge">الطبع<b id="s1e"></b></span>
+</div>
+<div class="total" id="s1t"></div>
+</div>
+<div class="share"><button data-copy="r1">نسخ النتيجة</button></div>
+<details><summary>التفصيل حرف بحرف</summary><div class="breakdown" id="b1"></div></details>
+</div>
+</div>
+<div class="pane" id="p2">
+<div class="person"><h3>الرجل</h3>
+<div class="field"><label for="n2a">الاسم</label><input type="text" id="n2a" autocomplete="off"></div></div>
+<div class="person"><h3>المرأة</h3>
+<div class="field"><label for="n2b">الاسم</label><input type="text" id="n2b" autocomplete="off"></div></div>
+<button class="go" id="g2">احسب التوافق</button>
+<div class="err" id="e2"></div>
+<div class="result" id="r2">
+<div class="pair">
+<div class="half"><div class="who" id="w2a"></div><div class="num" id="v2a"></div><div class="raw" id="q2a"></div></div>
+<div class="half"><div class="who" id="w2b"></div><div class="num" id="v2b"></div><div class="raw" id="q2b"></div></div>
+</div>
+<div class="verdict" id="vd2"><div class="lbl">الوفاق والخلاف</div><div id="vd2t"></div></div>
+<details id="dt2b"><summary>طول العُمر — اضغط لعرضه</summary>
+<div style="padding:0 14px 14px"><div class="verdict" id="vd2b" style="margin-top:0"><div id="vd2bt"></div></div></div></details>
+<div class="share"><button data-copy="r2">نسخ النتيجة</button></div>
+<details><summary>التفصيل حرف بحرف</summary><div class="breakdown" id="b2"></div></details>
+</div>
+</div>
+<div class="pane" id="p3">
+<div class="two">
+<div class="field"><label for="n3a">الطالب</label><input type="text" id="n3a" autocomplete="off"></div>
+<div class="field"><label for="n3b">المطلوب</label><input type="text" id="n3b" autocomplete="off"></div>
+</div>
+<button class="go" id="g3">احسب</button>
+<div class="err" id="e3"></div>
+<div class="result" id="r3">
+<div class="pair">
+<div class="half"><div class="who" id="w3a"></div><div class="num" id="v3a"></div><div class="raw" id="q3a"></div></div>
+<div class="half"><div class="who" id="w3b"></div><div class="num" id="v3b"></div><div class="raw" id="q3b"></div></div>
+</div>
+<div class="verdict" id="vd3"><div class="lbl">النتيجة</div><div id="vd3t"></div></div>
+<div class="share"><button data-copy="r3">نسخ النتيجة</button></div>
+<details><summary>التفصيل حرف بحرف</summary><div class="breakdown" id="b3"></div></details>
+</div>
+</div>
+<div class="pane" id="p4">
+<div class="two">
+<div class="field"><label for="n4">اسم المريض / الغائب</label><input type="text" id="n4" autocomplete="off"></div>
+<div class="field"><label for="m4">اسم والدته</label><input type="text" id="m4" autocomplete="off"></div>
+</div>
+<div class="two" style="margin-top:13px">
+<div class="field"><label for="d4">اليوم</label><select id="d4">
+<option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option>
+<option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option>
+</select></div>
+<div class="field"><label for="c4">كم مضى من الشهر (١–٣٠)</label>
+<input type="text" id="c4" inputmode="numeric" placeholder="14" autocomplete="off"></div>
+</div>
+<button class="go" id="g4">احسب</button>
+<div class="err" id="e4"></div>
+<div class="result" id="r4">
+<div class="verdict" id="vd4"><div class="lbl">النتيجة</div><div id="vd4t"></div></div>
+<div class="total" id="t4" style="text-align:center"></div>
+<div class="share"><button data-copy="r4">نسخ النتيجة</button></div>
+<details><summary>التفصيل حرف بحرف</summary><div class="breakdown" id="b4"></div></details>
+</div>
+</div>
+<div class="pane" id="p5">
+<div class="two">
+<div class="field"><label for="n5">اسم الحامل</label><input type="text" id="n5" autocomplete="off"></div>
+<div class="field"><label for="m5">اسم والدتها</label><input type="text" id="m5" autocomplete="off"></div>
+</div>
+<div class="field" style="margin-top:13px"><label for="d5">اليوم</label><select id="d5">
+<option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option>
+<option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option>
+</select></div>
+<button class="go" id="g5">احسب</button>
+<div class="err" id="e5"></div>
+<div class="result" id="r5">
+<div class="verdict" id="vd5"><div class="lbl">النتيجة</div><div id="vd5t"></div></div>
+<div class="total" id="t5" style="text-align:center"></div>
+<div class="share"><button data-copy="r5">نسخ النتيجة</button></div>
+<details><summary>التفصيل حرف بحرف</summary><div class="breakdown" id="b5"></div></details>
+</div>
+</div>
+</div>
+<div class="cta">
+<p>توقّعات يومية لكل الأبراج على قناة <b style="color:#e8c96a">فَلَك وحَنين</b></p>
+<a id="chan" href="https://www.youtube.com/channel/UCr7sHIa-PlBHun8MlcdoLZQ" target="_blank" rel="noopener">شاهد القناة</a>
+</div>
+<footer>هذه الحاسبة للترفيه فقط، ولا يعلم الغيب إلا الله.</footer>
+<div class="note">الصفحة تعمل بالكامل داخل متصفحك. لا خادم، لا قاعدة بيانات، لا اتصال بالإنترنت.</div>
+<script>var _B='gv2D3oL3g9+D3lqC/YPeg9+C64PQgvRag9yC/YLrg9Bagv2D3oLxg9KC61qC/YPeguiD3YLrgvNagvCC64L9gvKD0FqC/YPegvaD0oLogv2C+1qC44Ltgv2C64L1WoPdg9KC/YL8g9Bagv2D3oLpguuC7YL9g9xagv2D3oPYg9+C61qD34L9gvyD0FqC/YPegvmC6YL1WoL9g96C7oPfgulagv2D3oLpg9yC8oPegvNagv2D3oPfg9CC6IL9g9xagv2D3oLjg9iC64LyWoL9g96D2IPSgulagv2D3oPfgu6C8ILrg9Bagv2D3oL2gvWD0FqC/YPegvWD3oPSWoL9g96C94PSgvBag9CC74Ltg96C94L9g9x6g9KD2IPeg9KC8oPdg9+C/XqD34L0gvCD3oPbgvNag9CD2YPSg9yC/YPceoPfgvCC8oL9g9CD3IPQg9x6g9+C/XqC8oPYg9CC/VqD0IPZg9KD3IL9g9x6g9+C8ILpgv2D0oPQg9CD3FqC74L9gveC8nqC/YPegvmC64LyguOC83qD0IPZg9KD3HqC6oL9eoL9g96C6YPegu2C/YPcWoPQg9mD0oPcgv2D3HqD34LwgvKC/YPQg9yD0IPceoPfgv16gvKD2IPQgv16gvaD34PQguOC/YPRWoPQg9mD0oPcgv2D3HqD34LwgvKC/YPQg9yD0IPceoPSg9iD3oPSgvKD3YPfgv16gumD0oL9gvtag9CD2YPSg9yC/YPceoLpg9KC/YL7g9F6g96C/XqD0IPZg9CC9XqC+YL3gvWD3YPfgv16gv2D3oL4gvSC61qD0ILwgveC/YLyg8uC/YPceoPSg9uD0HqC/YPegviC9ILreoPQg9uC8ILrg9iC/YPcWoPQgveC8oPLeoL5gveC9YPdg9+C/XqC74L9gveC8oPdeoPSg96C/XqD0IL+guqD0IPdWoPQg9mD0oPcgv2D3HqD34LwgumC/YPSg9CD0IPceoPSg96D2YPceoL9g96C64L2g956gvmD2YLxgut6g9+C94Lyg8uC81qD0IPZg9KD3IL9g9x6g9+C8ILygv2D0IPcg9CD3HqD3oL9eoLuguuDy3qC8oPQg9yD3YPfgv1ag96C/XqD0ILvgu2D3oL3gv2D3HqC+YLygvWC/YPReoPSg96C/XqD0ILwg9uD2IL9g9xag9CC8IL3gv2C8oPLgv2D3HqD34L9eoLyg9iD0IL9WoPQgvCC94L9gvKDy4L9g9x6gvGD33qD0IPbgvCC64PYgv2D3HqD3oL5gvaD3nqC/YPeguODyoLuguuC81qD3oL9eoPQgvCD24PYgv2D3HqD0oPYg96D0oLyg92D34L9eoPfgvSC8IPeg9uC81qD0ILwgveC/YLyg8uC/YPceoPSg9iD3oPSgvKD3YPfgv16g9+C8IPbg9iC81qD0IPZg9KD3IL9g9x6g9+C9ILwg96D24PQg9yC1nqD0ILvgu2D3oL3gv2D3HqC8YPfeoPQg9uC8ILrg9iC/YPcWoPegv16g9CC8IL0g96Dy4LveoL5gveC9YPdg9+C/XqD34PceoLvgv2C94Lyg91ag9CC8IPbg9iC/YPceoL5gvKC9YL9g9F6g9+C/XqC8oPYg9CC/VqD0IPZg9KD3IL9g9x6g9uD0HqC6YL9gvyC63qC+YPfg9KC64Pdg9+C/XqD34Lwg9uD2IPQg9xag9CD2YPSg9yC/YPceoPfgvSC8IPeg9uD0IPceoPbg9B6gumC/YL8gut6gvmD34PSguuD3YPfgv1ag9CD2YPSg9yC/YPceoPfgvCD24PYg9CD3HqD34L9eoLyg9iD0IL9WoPQgvSC8IPeg9uC/YPcgtZ6g96C/XqC74Pegvd6gvKD0IPcg92D34L9WoPQg9mD0oPcgv2D3HqC6YPSgv2C+4PRWoPQgvSC8IPeg9uC/YPceoL5gvKC9YL9g9Fag96C/XqD0ILwg9uD2IL9g9xag96C/XqC/YLwg9uC/YPYeoPSg96C/XqD34Lvgv2D3oL3gvN6gvKD0IPcg92D34L9WoPQgvCD24PYgv2D3ILWeoPegv16gu6C64PLeoLyg9CD3IPdg9+C/VqD0IPZg9KD3IL9g9x6g9+C8ILtgv2D0oLjg9CD3HqD34L9eoLyg9iD0IL9WoPQg9mD0oPcgv2D3HqD24PQeoL9g96D34L3gvKDy4LzeoLpg9KC/YL7WoPQgvCD24PYgv2D3HqD0oPQgvCC7YL9g9KC44L9g9xag9CC8ILvgv2D3oL3gv2D3HqC+YLygvWC/YPRWoPQgvSC8IPeg9uC/YPceoL5gvKC9YL9g9F6g9+C/XqC8oPYg9CC/VqD0IPZg9KD3IL9g9x6g9uD0HqC/YPeg9+C94Lyg8uC83qC6YPSgv2C+4PReoPegv16g9uC64PYeoLyg9CD3IPdg9+C/VqD0IL0gvCD3oPbgv2D3HqD34L9eoLyg9iD0IL9WoPegv16g9KD1IPbg8iD2HqD0oPegv16g9+C74L9g96C94LzeoLyg9CD3IPdg9+C/VqD0IPbgvCC64PYgv2D3ILWeoPSguuC8oPfgv16g9+C/YLweoL9g96C64L2g956gvmD0nqD2IPVgvCDyoPeWoL5g9yC8YPTWoLpg8qD2ILtWoLwg9KC+YPfWoL9g96C64L2g956g92D0nqC/YPegvmC7YPSg956guOD34Lrgv2D0VqC/YPeg9+C64L5gvN6g92D0HqC/YPegvmC7YPSg956guOD34Lrgv2D0Vp6uNrOeoL9g96D34L2g9+D0oLjelqC/YPZgvCC8nqC/YPegv2C6YPfg9CD3HRagv2C6YLwguOD34PeeoL3guuD0oPbgv2D0XqC44LrgvKD0ILzdFqC/YPeg9+C9oPfg9KC43paerjcynqC/YPegvKC/YPYg9B6WoL9gumD34PZWoL9gumD33qD0oL9g96C9YLwg9lag92C6oPdeoL9g96C94L9g96C83qD3oPfeoPQguqD2YLrg92C/XqC/YPeg9+C74L1gut6uNrOeoPeg9x6g9yC9IPfg8uD3IPdgv10WnqD0ILgg96C8npagv2D2YLwgvJ6gv2D3oL9gumD34PQg9x6g9KD0IPSg996gv2D3oLug92C63Rag9CD0oPfeoL9g96C7oPdgut6gvKD0IPceoP7eoPSg/mD+nRag96D0oL3eoL9g96C94PQgv2C83q42s56gv2D3oPfguuD0ILseoPQgvKC64L5gtZ6g9KC/YPegveC/YL2gvN6gvCD1YPYguyD04LWeoPSgv2D3oLggv2C/ILyeoPQguuC9oLjeoLpgv2D3oPfgv2D0VqD3oPSgvd6gv2D3oPfg9KC8Hq42s56gv2D3oPfguuD0ILseoPegv16g9CD1YLrgvaD03qC8oLrgv6D3YLWeoPSgv2D3oL3gv2C9oLzeoPegv16gvCD1YPYguyD04LWeoPSgv2D3oLggv2C/ILyeoPQg9WC9IL9g9t6guOD3oPQg91ag9KC/YPegvWC8IPdWoPSgv2D3oL1gvCD3YL9WgY0BjSC94L9gumC8oLzeoL9g96C+YLygvaC9Xq42s56WoLwg996gv2D3oPcgumC9Hq4xsk=',_K=90,_T=null;function _S(i){if(!_T){var r=atob(_B),o='';for(var j=0;j<r.length;j++)o+=String.fromCharCode(r.charCodeAt(j)^_K);_T=decodeURIComponent(escape(o)).split(String.fromCharCode(0));}return _T[i];}var AB={'ا':1,'ب':2,'ج':3,'د':4,'ه':5,'و':6,'ز':7,'ح':8,'ط':9,'ي':10,'ك':20,'ل':30,'م':40,'ن':50,'س':60,'ع':70,'ف':80,'ص':90,'ق':100,'ر':200,'ش':300,'ت':400,'ث':500,'خ':600,'ذ':700,'ض':800,'ظ':900,'غ':1000};var NM={'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ء':'ا','ؤ':'و','ئ':'ي','ى':'ي','ة':'ه'};var ST=/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;function calc(t){var L=String(t).replace(ST,'').split('').map(function(c){return NM[c]||c;});var s=0,p=[];for(var i=0;i<L.length;i++){var c=L[i];if(AB[c]!==undefined){s+=AB[c];p.push({ch:c,v:AB[c]});}}return{sum:s,parts:p};}function cast(t,m){var r=t%m;return r===0?m:r;}var SG=[null,{n:_S(0),g:'♈',p:_S(1),e:_S(2)},{n:_S(3),g:'♉',p:_S(4),e:_S(5)},{n:_S(6),g:'♊',p:_S(7),e:_S(8)},{n:_S(9),g:'♋',p:_S(10),e:_S(11)},{n:_S(12),g:'♌',p:_S(13),e:_S(2)},{n:_S(14),g:'♍',p:_S(7),e:_S(5)},{n:_S(15),g:'♎',p:_S(4),e:_S(8)},{n:_S(16),g:'♏',p:_S(1),e:_S(11)},{n:_S(17),g:'♐',p:_S(18),e:_S(2)},{n:_S(19),g:'♑',p:'زحل',e:_S(5)},{n:_S(20),g:'♒',p:'زحل',e:_S(8)},{n:_S(21),g:'♓',p:_S(18),e:_S(11)}];var WF={'1_1':_S(22),'1_2':_S(23),'1_3':_S(24),'1_4':_S(25),'1_5':_S(26),'1_6':_S(27),'1_7':_S(28),'1_8':_S(23),'1_9':_S(29),'2_2':_S(30),'2_3':_S(31),'2_4':_S(32),'2_5':_S(33),'2_6':_S(34),'2_7':_S(35),'2_8':_S(36),'2_9':_S(37),'3_3':_S(38),'3_4':_S(39),'3_5':_S(40),'3_6':_S(41),'3_7':_S(41),'3_8':_S(41),'3_9':_S(42),'4_4':_S(43),'4_5':_S(44),'4_6':_S(45),'4_7':_S(46),'4_8':_S(47),'4_9':_S(48),'5_5':_S(49),'5_6':_S(23),'5_7':_S(50),'5_8':_S(51),'5_9':_S(52),'6_6':_S(53),'6_7':_S(54),'6_8':_S(55),'6_9':_S(55),'8_8':_S(56),'8_9':_S(57),'9_9':_S(58)};var LH=[1,2,3,7,8,9,13,14,15,19,20,21,25,26,27];var MW={1:'ذكر',2:_S(59),3:_S(60),4:_S(61)};function wifaq(a,b){return WF[Math.min(a,b)+'_'+Math.max(a,b)]||null;}function dafn(a,b){return Math.abs(a-b)%2===1?_S(62):_S(63);}function ghalib(t,m){if(t===m)return 1;var sm=Math.abs(t-m)%2===0;return(sm?(t<m):(t>m))?1:2;}function $(i){return document.getElementById(i);}function E(e,m){e.textContent=m;e.classList.add('on');}function X(e){e.classList.remove('on');}function chips(box,rows){box.innerHTML='';rows.forEach(function(r){var t=document.createElement('div');t.className='rowlabel';t.textContent=r[0]+_S(64)+r[1].sum;box.appendChild(t);r[1].parts.forEach(function(p){var c=document.createElement('span');c.className='chip';var s=document.createElement('span');s.textContent=p.ch;var b=document.createElement('b');b.textContent=p.v;c.appendChild(s);c.appendChild(b);box.appendChild(c);});});}function digits(s){var m={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};return String(s).replace(/[٠-٩]/g,function(d){return m[d];});}$('g1').addEventListener('click',function(){var e=$('e1');X(e);var n=$('n1').value.trim(),m=$('m1').value.trim();if(!n||!m){E(e,_S(65));X($('r1'));return;}var a=calc(n),b=calc(m);if(!a.parts.length||!b.parts.length){E(e,_S(66));X($('r1'));return;}var T=a.sum+b.sum,r=cast(T,12),s=SG[r];$('s1g').textContent=s.g;$('s1n').textContent=s.n;$('s1p').textContent=s.p;$('s1e').textContent=s.e;$('s1t').textContent=_S(67)+T+_S(68)+r;chips($('b1'),[[_S(69),a],[_S(70),b]]);$('r1').classList.add('on');});$('g2').addEventListener('click',function(){var e=$('e2');X(e);var A=$('n2a').value.trim(),B=$('n2b').value.trim();if(!A||!B){E(e,_S(65));X($('r2'));return;}var a=calc(A),b=calc(B);if(!a.parts.length||!b.parts.length){E(e,_S(66));X($('r2'));return;}var ra=cast(a.sum,9),rb=cast(b.sum,9);$('w2a').textContent=A;$('v2a').textContent=ra;$('q2a').textContent=_S(67)+a.sum;$('w2b').textContent=B;$('v2b').textContent=rb;$('q2b').textContent=_S(67)+b.sum;var w=wifaq(ra,rb),bx=$('vd2');bx.className='verdict';if(w){$('vd2t').textContent=w;}else{bx.classList.add('warn');$('vd2t').textContent=_S(71);}$('vd2bt').textContent=dafn(ra,rb);chips($('b2'),[[A,a],[B,b]]);$('r2').classList.add('on');});$('g3').addEventListener('click',function(){var e=$('e3');X(e);var A=$('n3a').value.trim(),B=$('n3b').value.trim();if(!A||!B){E(e,_S(65));X($('r3'));return;}var a=calc(A),b=calc(B);if(!a.parts.length||!b.parts.length){E(e,_S(66));X($('r3'));return;}var ra=cast(a.sum,9),rb=cast(b.sum,9);$('w3a').textContent=A;$('v3a').textContent=ra;$('q3a').textContent=_S(67)+a.sum;$('w3b').textContent=B;$('v3b').textContent=rb;$('q3b').textContent=_S(67)+b.sum;$('vd3t').textContent=(ghalib(ra,rb)===1?A+_S(72)+B:B+_S(72)+A);chips($('b3'),[[A,a],[B,b]]);$('r3').classList.add('on');});$('g4').addEventListener('click',function(){var e=$('e4');X(e);var n=$('n4').value.trim(),m=$('m4').value.trim(),d=$('d4').value,c=digits($('c4').value.trim());if(!n||!m||!c){E(e,_S(73));X($('r4'));return;}var day=parseInt(c,10);if(isNaN(day)||day<1||day>30){E(e,_S(74));X($('r4'));return;}var a=calc(n),b=calc(m),dd=calc(d);if(!a.parts.length||!b.parts.length){E(e,_S(66));X($('r4'));return;}var T=a.sum+b.sum+20+dd.sum+day,r=cast(T,30),ok=LH.indexOf(r)!==-1;$('vd4').className='verdict '+(ok?'good':'bad');$('vd4t').textContent=ok?_S(75):_S(76);$('t4').textContent=_S(67)+T+_S(68)+r;chips($('b4'),[[n,a],[_S(77),b],[d,dd]]);$('r4').classList.add('on');});$('g5').addEventListener('click',function(){var e=$('e5');X(e);var n=$('n5').value.trim(),m=$('m5').value.trim(),d=$('d5').value;if(!n||!m){E(e,_S(65));X($('r5'));return;}var a=calc(n),b=calc(m),dd=calc(d);if(!a.parts.length||!b.parts.length){E(e,_S(66));X($('r5'));return;}var T=a.sum+b.sum+dd.sum,r=cast(T,4);$('vd5').className='verdict';$('vd5t').textContent=MW[r];$('t5').textContent=_S(67)+T+_S(68)+r;chips($('b5'),[[n,a],[_S(78),b],[d,dd]]);$('r5').classList.add('on');});Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(btn){btn.addEventListener('click',function(){var box=$(btn.getAttribute('data-copy'));var t=box.innerText.replace(/\n{2,}/g,'\n').trim()+_S(79)+location.href;var done=function(){var o=btn.textContent;btn.textContent=_S(80);setTimeout(function(){btn.textContent=o;},1600);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(x){}document.body.removeChild(ta);}});});Array.prototype.forEach.call(document.querySelectorAll('input[type=text]'),function(inp){inp.addEventListener('keydown',function(ev){if(ev.key!=='Enter')return;var pane=inp.closest('.pane');if(!pane)return;var b=pane.querySelector('button.go');if(b)b.click();});});Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){t.addEventListener('click',function(){Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(x){x.classList.remove('on');});Array.prototype.forEach.call(document.querySelectorAll('.pane'),function(x){x.classList.remove('on');});t.classList.add('on');$(t.dataset.pane).classList.add('on');});});(function(){var a=$('chan');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('http')!==0){var c=a.closest('.cta');if(c)c.style.display='none';}})();(function(){var b=$('stars');for(var i=0;i<60;i++){var s=document.createElement('i');var z=Math.random()*2+1;s.style.width=s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';b.appendChild(s);}})();</script>
+</body>
+</html>
